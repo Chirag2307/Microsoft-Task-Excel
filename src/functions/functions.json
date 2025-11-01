@@ -1,0 +1,23 @@
+{
+    "namespace": "AI",
+    "functions": [
+      {
+        "id": "ADD_TWO",
+        "name": "ADD_TWO",
+        "description": "Adds two numbers",
+        "parameters": [
+          { "name": "num1", "type": "number" },
+          { "name": "num2", "type": "number" }
+        ]
+      },
+      {
+        "id": "REVERSE_STRING",
+        "name": "REVERSE_STRING",
+        "description": "Reverses a string",
+        "parameters": [
+          { "name": "text", "type": "string" }
+        ]
+      }
+    ]
+  }
+  
