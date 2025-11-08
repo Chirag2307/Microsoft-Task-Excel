@@ -4,6 +4,7 @@ export interface AIRequestOptions {
   body: Record<string, any>;
 }
 const BASE_URL = "/ai";
+const MODEL_ID = "1004";
 
 export async function callAI({ endpoint, body }: AIRequestOptions) {
   try {
@@ -33,7 +34,7 @@ export const aiText = (prompt: string) =>
     body: {
       prompt,
       request_id: crypto.randomUUID(),
-      model_id: process.env.AI_MODAL_ID,
+      model_id: MODEL_ID,
       cache: true,
       user_id: "excel_addin_user",
     },
@@ -46,7 +47,7 @@ export const aiSummary = (content: string) =>
       content,
       length: "short",
       request_id: crypto.randomUUID(),
-      model_id: process.env.AI_MODAL_ID,
+      model_id: MODEL_ID,
       cache: true,
       user_id: "excel_addin_user",
     },
@@ -59,7 +60,7 @@ export const aiExtract = (content: string, extract: string) =>
       content,
       extract,
       request_id: crypto.randomUUID(),
-      model_id: process.env.AI_MODAL_ID,
+      model_id: MODEL_ID,
       cache: true,
       user_id: "excel_addin_user",
     },

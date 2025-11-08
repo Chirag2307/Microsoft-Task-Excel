@@ -112,15 +112,14 @@ devServer: {
     "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, PATCH, OPTIONS",
     "Access-Control-Allow-Headers": "X-Requested-With, content-type, Authorization",
   },
-  proxy: [
-    {
-      context: ["/ai"],
+  proxy: {
+    "/ai": {
       target: process.env.AI_API_URL,
       changeOrigin: true,
       secure: false,
       logLevel: "debug",
     },
-  ],
+  },
   server: {
     type: "https",
     options: await getHttpsOptions(),
